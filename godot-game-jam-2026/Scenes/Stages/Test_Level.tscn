@@ -1,0 +1,28 @@
+[gd_scene format=4 uid="uid://ckbeyx0hohhyt"]
+
+[ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="1_k5bd6"]
+[ext_resource type="Texture2D" uid="uid://b6lab6jgbwnps" path="res://Images/Sprites/Placeholders/Placeholder_ground_tiles.png" id="2_wvy27"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dewec"]
+texture = ExtResource("2_wvy27")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_kyqiw"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_dewec")
+
+[node name="Node2D" type="Node2D" unique_id=374079191]
+
+[node name="Player" parent="." unique_id=1122634186 instance=ExtResource("1_k5bd6")]
+position = Vector2(237, 405)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1805575226]
+texture_filter = 1
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAEAAAAGAAYAAQAAAAEAAAAFAAYAAQAAAAEAAAAEAAYAAQAAAAEAAAADAAYAAQAAAAEAAAACAAYAAQAAAAEAAAABAAYAAQAAAAEAAAAAAAYAAQAAAAEAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_kyqiw")
