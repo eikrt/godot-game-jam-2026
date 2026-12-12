@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://isph3kco4cr8"]
+
+[ext_resource type="Script" uid="uid://6gd3g700hdof" path="res://Scripts/Enemy_Scripts/smashing_enemy.gd" id="1_fv58c"]
+[ext_resource type="Texture2D" uid="uid://ckaroqqc1eo2f" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_smashing_walk.png" id="1_sk3bb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl73d"]
+atlas = ExtResource("1_sk3bb")
+region = Rect2(0, 0, 39, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvd7k"]
+atlas = ExtResource("1_sk3bb")
+region = Rect2(39, 0, 39, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yx7pd"]
+atlas = ExtResource("1_sk3bb")
+region = Rect2(0, 35, 39, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcd6q"]
+atlas = ExtResource("1_sk3bb")
+region = Rect2(39, 35, 39, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv58c"]
+atlas = ExtResource("1_sk3bb")
+region = Rect2(0, 0, 39, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eijj1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl73d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvd7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yx7pd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcd6q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv58c")
+}],
+"loop": 2,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fv58c"]
+size = Vector2(39.333336, 34.333332)
+
+[node name="Smashing_enemy" type="Area2D" unique_id=1904619810]
+scale = Vector2(3, 3)
+script = ExtResource("1_fv58c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=595241804]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_eijj1")
+animation = &"jump"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644828576]
+position = Vector2(-0.666667, -1.166666)
+shape = SubResource("RectangleShape2D_fv58c")
+
+[node name="Timer" type="Timer" parent="." unique_id=1179493044]
+wait_time = 4.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

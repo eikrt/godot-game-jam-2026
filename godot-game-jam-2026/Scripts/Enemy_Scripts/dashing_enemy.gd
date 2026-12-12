@@ -24,12 +24,14 @@ func _physics_process(delta: float) -> void:
 		if ray_cast_2d.get_collider().name == "Player" and !dashing:
 			dashing = true
 			speed *= 2
+			animated_sprite_2d.play("Dash")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "TileMapLayer":
 		direction *= -1
 		speed = BASE_SPEED
 		dashing = false
+		animated_sprite_2d.play("Run")
 		ray_cast_2d.target_position = Vector2 (-ray_cast_2d.target_position.x, 0)
 		if direction == -1:
 			animated_sprite_2d.flip_h = true
