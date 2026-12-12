@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="1_k5bd6"]
 [ext_resource type="Texture2D" uid="uid://b6lab6jgbwnps" path="res://Images/Sprites/Placeholders/Placeholder_ground_tiles.png" id="2_wvy27"]
+[ext_resource type="Script" uid="uid://bc7vaa461dqbi" path="res://Scenes/Stages/PlayerCamera.gd" id="3_27jb5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dewec"]
 texture = ExtResource("2_wvy27")
@@ -26,3 +27,6 @@ texture_filter = 1
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("AAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAEAAAAGAAYAAQAAAAEAAAAFAAYAAQAAAAEAAAAEAAYAAQAAAAEAAAADAAYAAQAAAAEAAAACAAYAAQAAAAEAAAABAAYAAQAAAAEAAAAAAAYAAQAAAAEAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_kyqiw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1382514669]
+script = ExtResource("3_27jb5")

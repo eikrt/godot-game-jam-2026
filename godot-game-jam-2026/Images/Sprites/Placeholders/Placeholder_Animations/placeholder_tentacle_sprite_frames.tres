@@ -1,0 +1,17 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dpkq31hl3hmqk"]
+
+[ext_resource type="Texture2D" uid="uid://cglgqm0s3bwo2" path="res://Images/Sprites/Placeholders/Placeholder_tentacle.png" id="1_qyncf"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qyncf")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 2.0
+}]

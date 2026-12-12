@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgyf23p46iky4" path="res://Scripts/player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://cb8hwsn6r6fl1" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_player_idle.png" id="2_kyqiw"]
+[ext_resource type="SpriteFrames" uid="uid://dpkq31hl3hmqk" path="res://Images/Sprites/Placeholders/Placeholder_Animations/placeholder_tentacle_sprite_frames.tres" id="3_gntrk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqav"]
 size = Vector2(27.666668, 17.333334)
@@ -33,6 +34,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kyqiw"]
+height = 100.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1122634186]
 scale = Vector2(3, 3)
 script = ExtResource("1_kyqiw")
@@ -41,9 +45,33 @@ script = ExtResource("1_kyqiw")
 position = Vector2(-0.16666667, 7)
 shape = SubResource("RectangleShape2D_rpqav")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2037131704]
+[node name="BodyAnimation" type="AnimatedSprite2D" parent="." unique_id=2037131704]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_5ixxa")
 animation = &"player_idle"
 autoplay = "player_idle"
 frame_progress = 0.7788642
+
+[node name="EatTimer" type="Timer" parent="." unique_id=273069137]
+wait_time = 0.4
+one_shot = true
+
+[node name="TentaclePivot" type="Node2D" parent="." unique_id=179228448]
+rotation = 3.0246556
+
+[node name="TentacleAnimation" type="AnimatedSprite2D" parent="TentaclePivot" unique_id=1521527453]
+position = Vector2(0, 50)
+sprite_frames = ExtResource("3_gntrk")
+frame = 1
+frame_progress = 1.0
+
+[node name="TentacleArea" type="Area2D" parent="TentaclePivot" unique_id=1941826484]
+position = Vector2(0, 50)
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TentaclePivot/TentacleArea" unique_id=11734737]
+shape = SubResource("CapsuleShape2D_kyqiw")
+
+[node name="Timer" type="Timer" parent="TentaclePivot" unique_id=382321896]
+
+[connection signal="timeout" from="EatTimer" to="." method="_on_eat_timer_timeout"]
