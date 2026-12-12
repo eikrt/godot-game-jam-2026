@@ -36,6 +36,7 @@ animations = [{
 size = Vector2(40.666668, 24)
 
 [node name="Dashing_enemy" type="Area2D" unique_id=1310911149]
+scale = Vector2(3, 3)
 script = ExtResource("1_fm1bc")
 metadata/_edit_group_ = true
 
@@ -44,7 +45,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_xf50p")
 animation = &"Run"
 autoplay = "Run"
-frame_progress = 0.32100713
+frame_progress = 0.88182425
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652782509]
 position = Vector2(2.000001, 3.3333335)
