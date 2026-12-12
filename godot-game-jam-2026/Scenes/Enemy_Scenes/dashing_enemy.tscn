@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://0oomfxlr5tk4"]
+
+[ext_resource type="Script" uid="uid://75getoa6bbik" path="res://Scripts/Enemy_Scripts/dashing_enemy.gd" id="1_fm1bc"]
+[ext_resource type="Texture2D" uid="uid://c37446ejo3y0a" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_dasher_run.png" id="2_fsa0j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo7lt"]
+atlas = ExtResource("2_fsa0j")
+region = Rect2(0, 0, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxolj"]
+atlas = ExtResource("2_fsa0j")
+region = Rect2(0, 32, 45, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kil6o"]
+atlas = ExtResource("2_fsa0j")
+region = Rect2(0, 64, 45, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xf50p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wo7lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxolj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kil6o")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i313e"]
+size = Vector2(40.666668, 24)
+
+[node name="Dashing_enemy" type="Area2D" unique_id=1310911149]
+script = ExtResource("1_fm1bc")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=238320341]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xf50p")
+animation = &"Run"
+autoplay = "Run"
+frame_progress = 0.32100713
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652782509]
+position = Vector2(2.000001, 3.3333335)
+shape = SubResource("RectangleShape2D_i313e")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1370385129]
+target_position = Vector2(100, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
