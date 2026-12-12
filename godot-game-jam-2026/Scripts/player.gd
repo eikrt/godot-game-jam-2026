@@ -2,6 +2,7 @@ extends CharacterBody2D
 @onready var bodyAnimation: AnimatedSprite2D = $BodyAnimation
 @onready var eatTimer = $EatTimer
 @onready var tentacleLashTimer = $TentaclePivot/TentacleLashTimer
+@onready var grabFreezeTimer = $GrabFreezeTimer
 @onready var tentacleShapeCast = $TentaclePivot/ShapeCast2D
 @onready var tentacleAnim = $TentaclePivot/TentacleAnimation
 @onready var tentaclePivot = $TentaclePivot
@@ -11,9 +12,10 @@ extends CharacterBody2D
 
 const deadzone = 0.2
 
-var grippedEnemy : Area2D
-
+var grabbedEnemy : Area2D
+var enemyStartPos : Vector2
 var eating: bool = false
+var pulling: bool = false
 var inputVector: Vector2
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Eat") and not eating:
@@ -22,9 +24,11 @@ func _process(delta: float) -> void:
 		var inputAngle = atan2(inputVector.x,inputVector.y)+PI
 		tentaclePivot.global_rotation = inputAngle
 		print(inputAngle)
-		tentacleAnim.play()
+		tentacleAnim.play("tentacle_out")
 		tentacleLashTimer.start()
 		eatTimer.start()
+	if pulling:
+		grabbedEnemy.position = lerp(enemyStartPos,position,tentacleAnim.frame/5.0)
 
 func _physics_process(delta: float) -> void:
 	if not eating:
@@ -54,21 +58,53 @@ func _movement_update(delta) -> void:
 	move_and_slide()
 	if inputVector.x >= deadzone:
 		bodyAnimation.flip_h = false
-		tentacleAnim.flip_v = false
 	elif inputVector.x <= -deadzone:
 		bodyAnimation.flip_h = true 
-		tentacleAnim.flip_v = true
-
-
-func _on_eat_timer_timeout() -> void:
-	eating = false
-
 
 func _on_eat_anim_trigger_area_entered(area: Area2D) -> void:
+	return
 	var bodies = area.get_overlapping_bodies()
 	for body in bodies:
 		if (body.isGripped):
 			print("")
 		
-	if eating and grippedEnemy:
+	if eating and grabbedEnemy:
 		bodyAnimation.animation = "player_eat"
+
+func _on_tentacle_animation_animation_finished() -> void:
+	print("animfinish")
+	if (tentacleAnim.animation == "tentacle_out"):
+		if (tentacleShapeCast.is_colliding()):
+			var collider = tentacleShapeCast.get_collider(0)
+			if collider.has_method("get_grabbed"):
+				collider.get_grabbed()
+				grabbedEnemy = collider
+				enemyStartPos = grabbedEnemy.global_position
+				grabFreezeTimer.start()
+				return
+			else:
+				_on_grab_freeze_timer_timeout()
+		else:
+			_on_grab_freeze_timer_timeout()
+	if (tentacleAnim.animation == "tentacle_in"):
+		pulling = false
+		if not grabbedEnemy:
+			eating = false
+
+func _on_grab_freeze_timer_timeout() -> void:
+	print("grabfreezetimeout")
+	tentacleAnim.play("tentacle_in")
+	pulling = true
+	bodyAnimation.animation = "eat"
+	
+
+
+func _on_body_animation_animation_finished() -> void:
+	print("ANY")
+	if (bodyAnimation.animation == "eat"):
+		print("THING")
+		eating = false
+		grabbedEnemy.queue_free()
+		print("queued ")
+		print(grabbedEnemy.is_queued_for_deletion())
+	

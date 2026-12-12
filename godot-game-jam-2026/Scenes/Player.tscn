@@ -11,57 +11,9 @@ point_count = 3
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqav"]
 size = Vector2(27.666668, 17.333334)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ixxa"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nn08x"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(96, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_megsn"]
 atlas = ExtResource("2_gntrk")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yoq75"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(160, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ksbbd"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(192, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_glx4g"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(224, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_miouo"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(256, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o3h8g"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(288, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1e7my"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(320, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_arntx"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(352, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lslt6"]
-atlas = ExtResource("2_gntrk")
-region = Rect2(384, 0, 32, 32)
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ulo2v"]
 atlas = ExtResource("2_gntrk")
@@ -78,6 +30,22 @@ region = Rect2(64, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_5v66d"]
 atlas = ExtResource("2_gntrk")
 region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ixxa"]
+atlas = ExtResource("2_gntrk")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn08x"]
+atlas = ExtResource("2_gntrk")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
+atlas = ExtResource("2_gntrk")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
+atlas = ExtResource("2_gntrk")
+region = Rect2(352, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x63xi"]
 atlas = ExtResource("2_gntrk")
@@ -103,46 +71,30 @@ region = Rect2(224, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5ixxa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nn08x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_52ee3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bhhdu")
+"texture": SubResource("AtlasTexture_megsn")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_megsn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_yoq75")
+"texture": SubResource("AtlasTexture_megsn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ksbbd")
+"texture": SubResource("AtlasTexture_megsn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_glx4g")
+"texture": SubResource("AtlasTexture_megsn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_miouo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o3h8g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1e7my")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_arntx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lslt6")
+"texture": SubResource("AtlasTexture_megsn")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"eat",
+"speed": 1.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"fall",
 "speed": 5.0
 }, {
 "frames": [{
@@ -160,6 +112,28 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ixxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn08x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52ee3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhhdu")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"land",
 "speed": 5.0
 }, {
 "frames": [{
@@ -182,6 +156,8 @@ animations = [{
 "name": &"run",
 "speed": 5.0
 }]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dewec"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gntrk"]
 atlas = ExtResource("3_dewec")
@@ -260,12 +236,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kih0c")
+}, {
+"duration": 1.0,
+"texture": null
 }],
 "loop": 0,
 "name": &"tentacle_in",
-"speed": 5.0
+"speed": 14.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": null
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lyrkg")
 }, {
@@ -298,7 +280,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"tentacle_out",
-"speed": 12.0
+"speed": 24.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gntrk"]
@@ -322,12 +304,17 @@ shape = SubResource("RectangleShape2D_rpqav")
 
 [node name="BodyAnimation" type="AnimatedSprite2D" parent="." unique_id=2037131704]
 texture_filter = 1
+texture_repeat = 1
 sprite_frames = SubResource("SpriteFrames_42tec")
-animation = &"run"
-frame_progress = 0.97346824
+animation = &"eat"
+autoplay = "idle"
 
 [node name="EatTimer" type="Timer" parent="." unique_id=273069137]
 wait_time = 0.7
+one_shot = true
+
+[node name="GrabFreezeTimer" type="Timer" parent="." unique_id=1662535530]
+wait_time = 0.3
 one_shot = true
 
 [node name="TentaclePivot" type="Node2D" parent="." unique_id=179228448]
@@ -338,8 +325,12 @@ rotation = 4.1887903
 [node name="TentacleAnimation" type="AnimatedSprite2D" parent="TentaclePivot" unique_id=1521527453]
 modulate = Color(0.62167394, 0.91337, 0.69235855, 1)
 show_behind_parent = true
+texture_filter = 1
+texture_repeat = 1
+material = SubResource("CanvasItemMaterial_dewec")
 position = Vector2(9.805, 49.7)
 rotation = 1.4835298
+scale = Vector2(1, 0.665)
 sprite_frames = SubResource("SpriteFrames_umsxs")
 animation = &"tentacle_out"
 
@@ -348,14 +339,15 @@ wait_time = 0.4
 one_shot = true
 
 [node name="ShapeCast2D" type="ShapeCast2D" parent="TentaclePivot" unique_id=1440450534]
-visible = false
 position = Vector2(0, 10)
 shape = SubResource("CapsuleShape2D_gntrk")
 target_position = Vector2(0, 75)
-max_results = 1
+max_results = 10
 collision_mask = 4
+collide_with_areas = true
 
 [node name="Area2D" type="Area2D" parent="TentaclePivot" unique_id=695267896]
+visible = false
 collision_mask = 4
 monitoring = false
 monitorable = false
@@ -365,11 +357,15 @@ position = Vector2(0, 50)
 shape = SubResource("CapsuleShape2D_dewec")
 
 [node name="EatAnimTrigger" type="Area2D" parent="." unique_id=835748261]
+visible = false
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EatAnimTrigger" unique_id=1484201263]
 position = Vector2(0, 5.87)
 shape = SubResource("CircleShape2D_gntrk")
 
+[connection signal="animation_finished" from="BodyAnimation" to="." method="_on_body_animation_animation_finished"]
 [connection signal="timeout" from="EatTimer" to="." method="_on_eat_timer_timeout"]
+[connection signal="timeout" from="GrabFreezeTimer" to="." method="_on_grab_freeze_timer_timeout"]
+[connection signal="animation_finished" from="TentaclePivot/TentacleAnimation" to="." method="_on_tentacle_animation_animation_finished"]
 [connection signal="area_entered" from="EatAnimTrigger" to="." method="_on_eat_anim_trigger_area_entered"]

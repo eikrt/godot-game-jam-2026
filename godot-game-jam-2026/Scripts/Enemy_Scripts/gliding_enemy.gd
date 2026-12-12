@@ -5,6 +5,7 @@ extends Area2D
 const SPEED = 100
 
 var direction = 1
+var grabbed = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,12 +14,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if grabbed:
+		return
 	position.x += direction * SPEED * delta
 
 func _on_timer_timeout() -> void:
+	if grabbed:
+		return
 	direction *= -1
 	if direction == 1:
 		animated_sprite_2d.flip_h = false
 	if direction == -1:
 		animated_sprite_2d.flip_h = true
 	timer.start(randi_range(4, 6))
+	
+func get_grabbed():
+	print("I GOT GRABEDED")
+	grabbed = true
+	monitoring = false
+	animated_sprite_2d.pause()
+	

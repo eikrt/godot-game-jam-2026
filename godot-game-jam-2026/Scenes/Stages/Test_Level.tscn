@@ -32,4 +32,7 @@ tile_set = SubResource("TileSet_kyqiw")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1382514669]
 script = ExtResource("3_27jb5")
 
-[node name="Gliding_enemy" parent="." unique_id=846161090 instance=ExtResource("4_cv1dx")]
+[node name="Gliding_enemy" parent="." unique_id=846161090 groups=["Enemies"] instance=ExtResource("4_cv1dx")]
+position = Vector2(66, 199)
+scale = Vector2(3, 3)
+collision_layer = 4
