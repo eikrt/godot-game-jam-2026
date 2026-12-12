@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bfktswat4j44u"]
+
+[ext_resource type="Script" uid="uid://c60p1wywd80fr" path="res://Scripts/Enemy_Scripts/jumping_enemy.gd" id="1_fgkxy"]
+[ext_resource type="Texture2D" uid="uid://bdtkwl1rahtj2" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_enemy_spider_idle.png" id="1_mlj58"]
+[ext_resource type="Texture2D" uid="uid://dyhk2a3vfxefn" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_enemy_spider_jump.png" id="2_k2s31"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2s31"]
+atlas = ExtResource("1_mlj58")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgkxy"]
+atlas = ExtResource("1_mlj58")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxp2a"]
+atlas = ExtResource("1_mlj58")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72e0o"]
+atlas = ExtResource("1_mlj58")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jxqm"]
+atlas = ExtResource("2_k2s31")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5jxqm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2s31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgkxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxp2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72e0o")
+}],
+"loop": 1,
+"name": &"Spider_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jxqm")
+}],
+"loop": 1,
+"name": &"Spider_jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlj58"]
+size = Vector2(30.666668, 30.333334)
+
+[node name="Jumping_enemy" type="Area2D" unique_id=1621960970]
+scale = Vector2(3, 3)
+script = ExtResource("1_fgkxy")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=255404632]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_5jxqm")
+animation = &"Spider_idle"
+autoplay = "Spider_idle"
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=705500238]
+position = Vector2(4.7683716e-07, 4.166667)
+shape = SubResource("RectangleShape2D_mlj58")
+
+[node name="Timer" type="Timer" parent="." unique_id=24011887]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
