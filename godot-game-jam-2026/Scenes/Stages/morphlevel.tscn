@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cbe17kxhw52eu"]
+
+[ext_resource type="PackedScene" uid="uid://dumn2ves8v8nt" path="res://Images/Sprites/Tilemaps/morphlevel.tscn" id="1_pw2f7"]
+[ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="2_4vy0i"]
+
+[node name="Node2D" type="Node2D" unique_id=45624194]
+
+[node name="morphlevel" parent="." unique_id=2070343711 instance=ExtResource("1_pw2f7")]
+position = Vector2(6, -39)
+scale = Vector2(3, 3)
+
+[node name="Player" parent="." unique_id=1122634186 instance=ExtResource("2_4vy0i")]
+position = Vector2(508.00003, 1350)
