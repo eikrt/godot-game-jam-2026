@@ -1,5 +1,6 @@
 extends Area2D
 @onready var timer: Timer = $Timer
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 const MAX_GRAVITY = 900
 const SPEED = 100
@@ -28,13 +29,17 @@ func jump(delta) -> void:
 		position.y += jump_velocity * delta
 		if jump_velocity < MAX_GRAVITY:
 			jump_velocity += 600 * delta
-		if second_jump == 1:
-			if jump_velocity < 10 and jump_velocity > -10:
+		if jump_velocity < 10 and jump_velocity > -10:
+			if second_jump == 1:
+				animated_sprite_2d.play("Blue_jump")
 				jump_velocity = -400
 				second_jump = 0
+			else:
+				animated_sprite_2d.play("Blue_land")
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "TileMapLayer":
+		animated_sprite_2d.play("Blue_idle")
 		on_ground = true
 		jumping = false
 		jump_velocity = -600
@@ -44,9 +49,12 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_timer_timeout() -> void:
 	on_ground = false
 	jumping = true
+	animated_sprite_2d.play("Blue_jump")
 	second_jump = randi_range(0, 1)
 	direction = randi_range(-5, 5)
 	if direction > 0:
 		direction = -1
+		animated_sprite_2d.flip_h = true
 	elif direction < 0:
+		animated_sprite_2d.flip_h = false
 		direction = 1
