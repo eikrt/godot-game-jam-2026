@@ -7,9 +7,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_qyncf")
-}, {
-"duration": 1.0,
-"texture": null
 }],
 "loop": 0,
 "name": &"default",

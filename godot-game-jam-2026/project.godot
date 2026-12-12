@@ -229,6 +229,10 @@ down={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_3="Enemy"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
