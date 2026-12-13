@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://0oomfxlr5tk4" path="res://Scenes/Enemy_Scenes/dashing_enemy.tscn" id="5_umsxs"]
 [ext_resource type="PackedScene" uid="uid://bfktswat4j44u" path="res://Scenes/Enemy_Scenes/jumping_enemy.tscn" id="6_42tec"]
 [ext_resource type="PackedScene" uid="uid://isph3kco4cr8" path="res://Scenes/Enemy_Scenes/smashing_enemy.tscn" id="7_3wdy7"]
+[ext_resource type="Texture2D" uid="uid://d3o8ax586ujfo" path="res://Images/Sprites/Tilemaps/breakableblock.png" id="8_rlywb"]
+[ext_resource type="Script" uid="uid://bqxt45blwywmd" path="res://Scenes/Stages/breakable_block.gd" id="9_pasex"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dewec"]
 texture = ExtResource("2_wvy27")
@@ -20,6 +22,12 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_dewec")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkvhe"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fhbh"]
+size = Vector2(96, 96)
 
 [node name="Node2D" type="Node2D" unique_id=374079191]
 
@@ -53,3 +61,26 @@ collision_layer = 4
 [node name="Smashing_enemy" parent="." unique_id=1904619810 instance=ExtResource("7_3wdy7")]
 position = Vector2(-343, 411)
 collision_layer = 4
+
+[node name="Breakable block Geometry" type="StaticBody2D" parent="." unique_id=1381059311]
+position = Vector2(330, 427)
+collision_mask = 5
+script = ExtResource("9_pasex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable block Geometry" unique_id=1606158555]
+shape = SubResource("RectangleShape2D_vkvhe")
+
+[node name="Sprite2D" type="Sprite2D" parent="Breakable block Geometry" unique_id=869977993]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("8_rlywb")
+
+[node name="Area2D" type="Area2D" parent="Breakable block Geometry" unique_id=203171473]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Breakable block Geometry/Area2D" unique_id=1272466114]
+shape = SubResource("RectangleShape2D_0fhbh")
+
+[connection signal="area_entered" from="Breakable block Geometry/Area2D" to="Breakable block Geometry" method="_on_area_2d_area_entered"]

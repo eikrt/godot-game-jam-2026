@@ -285,13 +285,6 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gntrk"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dewec"]
-radius = 6.1027775
-height = 100.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gntrk"]
-radius = 29.007662
-
 [node name="Player" type="CharacterBody2D" unique_id=1122634186]
 scale = Vector2(3, 3)
 script = ExtResource("1_kyqiw")
@@ -348,26 +341,7 @@ max_results = 10
 collision_mask = 4
 collide_with_areas = true
 
-[node name="Area2D" type="Area2D" parent="TentaclePivot" unique_id=695267896]
-visible = false
-collision_mask = 4
-monitoring = false
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TentaclePivot/Area2D" unique_id=719144483]
-position = Vector2(0, 50)
-shape = SubResource("CapsuleShape2D_dewec")
-
-[node name="EatAnimTrigger" type="Area2D" parent="." unique_id=835748261]
-visible = false
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EatAnimTrigger" unique_id=1484201263]
-position = Vector2(0, 5.87)
-shape = SubResource("CircleShape2D_gntrk")
-
 [connection signal="animation_finished" from="BodyAnimation" to="." method="_on_body_animation_animation_finished"]
 [connection signal="timeout" from="EatTimer" to="." method="_on_eat_timer_timeout"]
 [connection signal="timeout" from="GrabFreezeTimer" to="." method="_on_grab_freeze_timer_timeout"]
 [connection signal="animation_finished" from="TentaclePivot/TentacleAnimation" to="." method="_on_tentacle_animation_animation_finished"]
-[connection signal="area_entered" from="EatAnimTrigger" to="." method="_on_eat_anim_trigger_area_entered"]
