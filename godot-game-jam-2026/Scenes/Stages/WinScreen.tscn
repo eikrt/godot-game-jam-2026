@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bg0q88y163mio"]
+
+[ext_resource type="Texture2D" uid="uid://b2indj4ge1bwp" path="res://Images/Backgrounds/Victory_screen.png" id="1_7a5q7"]
+
+[node name="Node2D" type="Node2D" unique_id=1479860720]
+
+[node name="VictoryScreen" type="Sprite2D" parent="." unique_id=935163417]
+position = Vector2(581, 321.5)
+scale = Vector2(1.8218747, 1.825)
+texture = ExtResource("1_7a5q7")
+
+[node name="Label" type="Label" parent="." unique_id=1086695439]
+offset_left = 489.0
+offset_top = 562.0
+offset_right = 686.0
+offset_bottom = 633.0
+text = "now alt + f4 please :)
+"

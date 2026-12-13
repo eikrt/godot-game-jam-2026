@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dn6ga1jvviesp"]
+
+[ext_resource type="PackedScene" uid="uid://bo07j366yfld5" path="res://Images/Sprites/Tilemaps/morphlevel_v002.tscn" id="1_4750x"]
+[ext_resource type="PackedScene" uid="uid://chcfnr01s8gqe" path="res://Scenes/Enemy_Scenes/Gliding_enemy.tscn" id="2_amhr1"]
+[ext_resource type="Texture2D" uid="uid://c6heowemb286o" path="res://Images/Backgrounds/Background1.png" id="2_x54ki"]
+[ext_resource type="Texture2D" uid="uid://clnx1t1nrtnlh" path="res://Images/Backgrounds/Background2.png" id="3_ur1v8"]
+[ext_resource type="Texture2D" uid="uid://br0g14krsxxpj" path="res://Images/Backgrounds/Background3.png" id="4_bn0sw"]
+[ext_resource type="PackedScene" uid="uid://bfktswat4j44u" path="res://Scenes/Enemy_Scenes/jumping_enemy.tscn" id="5_amhr1"]
+[ext_resource type="PackedScene" uid="uid://isph3kco4cr8" path="res://Scenes/Enemy_Scenes/smashing_enemy.tscn" id="7_dyd7f"]
+[ext_resource type="PackedScene" uid="uid://0oomfxlr5tk4" path="res://Scenes/Enemy_Scenes/dashing_enemy.tscn" id="8_21wv2"]
+[ext_resource type="PackedScene" uid="uid://daq21xhcn6j2c" path="res://Scenes/Enemy_Scenes/killzone.tscn" id="9_dyd7f"]
+[ext_resource type="PackedScene" uid="uid://cbial4dlbinln" path="res://Scenes/breakable_block_geometry.tscn" id="10_21wv2"]
+[ext_resource type="Script" uid="uid://ckm6cascomof6" path="res://Scripts/win_zone.gd" id="11_uptta"]
+[ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="12_8ki5i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ki5i"]
+size = Vector2(239, 1502)
+
+[node name="MainLevel" type="Node2D" unique_id=779846552]
+
+[node name="morphlevel_v002" parent="." unique_id=500644643 instance=ExtResource("1_4750x")]
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=1665851970]
+z_index = -3
+position = Vector2(1762, 973)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("2_x54ki")
+
+[node name="Background9" type="Sprite2D" parent="." unique_id=1034724605]
+z_index = -3
+position = Vector2(-1500, 930)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("2_x54ki")
+
+[node name="Background6" type="Sprite2D" parent="." unique_id=308509529]
+z_index = -3
+position = Vector2(5257, 973)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("2_x54ki")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=939325296]
+z_index = -2
+texture_filter = 1
+position = Vector2(2418, 970.00006)
+scale = Vector2(7.2078123, 5.5)
+texture = ExtResource("3_ur1v8")
+
+[node name="Background7" type="Sprite2D" parent="." unique_id=1495258352]
+z_index = -2
+position = Vector2(25282.9, 925)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("3_ur1v8")
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=1811550942]
+z_index = -1
+position = Vector2(1518, 838)
+scale = Vector2(4, 4)
+texture = ExtResource("4_bn0sw")
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=1858280379]
+z_index = -1
+position = Vector2(2204, 1026)
+scale = Vector2(4, 4)
+texture = ExtResource("4_bn0sw")
+
+[node name="Background5" type="Sprite2D" parent="." unique_id=1975881800]
+z_index = -1
+position = Vector2(2879, 816)
+scale = Vector2(4, 4)
+texture = ExtResource("4_bn0sw")
+
+[node name="Background8" type="Sprite2D" parent="." unique_id=1217043245]
+z_index = -3
+position = Vector2(25313, 973)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("2_x54ki")
+
+[node name="Background11" type="Sprite2D" parent="." unique_id=41758188]
+z_index = -3
+position = Vector2(28000, 973)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("2_x54ki")
+
+[node name="Jumping_enemy" parent="." unique_id=1621960970 instance=ExtResource("5_amhr1")]
+position = Vector2(1760.0001, 1346)
+
+[node name="Smashing_enemy" parent="." unique_id=1904619810 instance=ExtResource("7_dyd7f")]
+position = Vector2(6043, 811)
+
+[node name="Jumping_enemy2" parent="." unique_id=1082642241 instance=ExtResource("5_amhr1")]
+position = Vector2(9642, 1154)
+
+[node name="Gliding_enemy" parent="." unique_id=947047474 instance=ExtResource("2_amhr1")]
+position = Vector2(10848, 573)
+scale = Vector2(3, 3)
+
+[node name="Smashing_enemy2" parent="." unique_id=1425130103 instance=ExtResource("7_dyd7f")]
+position = Vector2(18146, 1195)
+
+[node name="Jumping_enemy3" parent="." unique_id=829069008 instance=ExtResource("5_amhr1")]
+position = Vector2(20630, 1344)
+
+[node name="Smashing_enemy3" parent="." unique_id=125869718 instance=ExtResource("7_dyd7f")]
+position = Vector2(21886, 715)
+
+[node name="Dashing_enemy" parent="." unique_id=1310911149 instance=ExtResource("8_21wv2")]
+position = Vector2(11525, 1582.0001)
+
+[node name="Background10" type="Sprite2D" parent="." unique_id=1445110504]
+z_index = -1
+position = Vector2(915, 697)
+scale = Vector2(4, 4)
+texture = ExtResource("4_bn0sw")
+
+[node name="Killzone" parent="." unique_id=318430720 instance=ExtResource("9_dyd7f")]
+position = Vector2(3377, 1713)
+
+[node name="Killzone2" parent="." unique_id=1922228499 instance=ExtResource("9_dyd7f")]
+position = Vector2(7993, 1752)
+
+[node name="Killzone3" parent="." unique_id=301069033 instance=ExtResource("9_dyd7f")]
+position = Vector2(14376, 1792)
+
+[node name="Killzone4" parent="." unique_id=1181195433 instance=ExtResource("9_dyd7f")]
+position = Vector2(17730, 1806)
+
+[node name="Killzone5" parent="." unique_id=1445126623 instance=ExtResource("9_dyd7f")]
+position = Vector2(20790, 1806)
+
+[node name="Killzone6" parent="." unique_id=412920686 instance=ExtResource("9_dyd7f")]
+position = Vector2(27435, 1846)
+
+[node name="Killzone7" parent="." unique_id=1887041414 instance=ExtResource("9_dyd7f")]
+position = Vector2(30539, 1832)
+
+[node name="Breakable block Geometry" parent="." unique_id=1433012092 instance=ExtResource("10_21wv2")]
+position = Vector2(7491, 1200)
+
+[node name="Breakable block Geometry2" parent="." unique_id=1658164700 instance=ExtResource("10_21wv2")]
+position = Vector2(7491, 1103.5)
+
+[node name="Breakable block Geometry3" parent="." unique_id=1581198614 instance=ExtResource("10_21wv2")]
+position = Vector2(9839, 1200)
+
+[node name="Breakable block Geometry4" parent="." unique_id=765766275 instance=ExtResource("10_21wv2")]
+position = Vector2(10126, 1008)
+
+[node name="Breakable block Geometry5" parent="." unique_id=2067105391 instance=ExtResource("10_21wv2")]
+position = Vector2(18672, 1104)
+
+[node name="Breakable block Geometry6" parent="." unique_id=629409697 instance=ExtResource("10_21wv2")]
+position = Vector2(18858, 1104)
+
+[node name="Breakable block Geometry7" parent="." unique_id=130659376 instance=ExtResource("10_21wv2")]
+position = Vector2(19054, 1104)
+
+[node name="Breakable block Geometry8" parent="." unique_id=1394038352 instance=ExtResource("10_21wv2")]
+position = Vector2(22320, 720)
+
+[node name="Breakable block Geometry9" parent="." unique_id=518698378 instance=ExtResource("10_21wv2")]
+position = Vector2(22320, 624)
+
+[node name="Breakable block Geometry10" parent="." unique_id=257938056 instance=ExtResource("10_21wv2")]
+position = Vector2(22416, 720)
+
+[node name="Breakable block Geometry11" parent="." unique_id=850137020 instance=ExtResource("10_21wv2")]
+position = Vector2(22416, 624)
+
+[node name="Breakable block Geometry12" parent="." unique_id=2033378138 instance=ExtResource("10_21wv2")]
+position = Vector2(22651, 1008)
+
+[node name="Breakable block Geometry13" parent="." unique_id=1314809216 instance=ExtResource("10_21wv2")]
+position = Vector2(22747, 1008)
+
+[node name="Breakable block Geometry14" parent="." unique_id=1819131885 instance=ExtResource("10_21wv2")]
+position = Vector2(22651, 1104)
+
+[node name="Breakable block Geometry15" parent="." unique_id=1902353481 instance=ExtResource("10_21wv2")]
+position = Vector2(22747, 1104)
+
+[node name="Breakable block Geometry16" parent="." unique_id=133817212 instance=ExtResource("10_21wv2")]
+position = Vector2(23568, 1200)
+
+[node name="Breakable block Geometry17" parent="." unique_id=1259344613 instance=ExtResource("10_21wv2")]
+position = Vector2(23568, 1296)
+
+[node name="Breakable block Geometry18" parent="." unique_id=533333756 instance=ExtResource("10_21wv2")]
+position = Vector2(23472, 1200)
+
+[node name="Breakable block Geometry19" parent="." unique_id=333374909 instance=ExtResource("10_21wv2")]
+position = Vector2(23376, 1296)
+
+[node name="Breakable block Geometry20" parent="." unique_id=262844588 instance=ExtResource("10_21wv2")]
+position = Vector2(23280, 1200)
+
+[node name="Killzone8" parent="." unique_id=397986774 instance=ExtResource("9_dyd7f")]
+position = Vector2(-1489, 1762)
+
+[node name="WinZone" type="Area2D" parent="." unique_id=855953251]
+position = Vector2(23948, 808)
+script = ExtResource("11_uptta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone" unique_id=1256178376]
+position = Vector2(1986.5, -127)
+shape = SubResource("RectangleShape2D_8ki5i")
+
+[node name="Player" parent="." unique_id=1122634186 instance=ExtResource("12_8ki5i")]
+position = Vector2(25537, 1261)
+
+[connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]

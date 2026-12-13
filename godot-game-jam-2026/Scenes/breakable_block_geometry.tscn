@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cbial4dlbinln"]
+
+[ext_resource type="Script" uid="uid://bqxt45blwywmd" path="res://Scenes/Stages/breakable_block.gd" id="1_krhb6"]
+[ext_resource type="Texture2D" uid="uid://d3o8ax586ujfo" path="res://Images/Sprites/Tilemaps/breakableblock.png" id="2_eqqsh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkvhe"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fhbh"]
+size = Vector2(96, 96)
+
+[node name="Breakable block Geometry" type="StaticBody2D" unique_id=1433012092]
+collision_mask = 5
+script = ExtResource("1_krhb6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765591869]
+shape = SubResource("RectangleShape2D_vkvhe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2065989996]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_eqqsh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=553511748]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1401449450]
+shape = SubResource("RectangleShape2D_0fhbh")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
