@@ -70,8 +70,9 @@ metadata/_edit_group_ = true
 texture_filter = 1
 position = Vector2(0, -15.333334)
 sprite_frames = SubResource("SpriteFrames_xf50p")
-animation = &"Dash"
+animation = &"Run"
 autoplay = "Run"
+frame_progress = 0.13210787
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652782509]
 position = Vector2(5.166668, 3.3333335)

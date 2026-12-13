@@ -32,6 +32,9 @@ var isDashing = false
 var hasDashed = false
 var dashSpeed = 700
 
+var falling = false
+var running = false
+
 func _process(delta: float) -> void:
 	eatingUpdate()
 	attack()
@@ -47,7 +50,9 @@ func eatingUpdate() -> void:
 		tentacleLashTimer.start()
 		eatTimer.start()
 	if pulling:
-		grabbedEnemy.position = lerp(enemyStartPos,position,tentacleAnim.frame/5.0)
+		var progress = tentacleAnim.frame/5.0
+		grabbedEnemy.position = lerp(enemyStartPos,position,progress)
+		grabbedEnemy.get_child(0).scale = lerp(1.0,0.5,progress)*Vector2.ONE
 
 
 func attack():
@@ -59,6 +64,8 @@ func attack():
 			velocity.y = 0
 			dash_timer.start(0.5)
 			hasDashed = true
+			bodyAnimation.play("dash")
+			print("ANIM DASH")
 			
 		elif hasSmash:
 			pass
@@ -75,6 +82,23 @@ func _movement_update(delta) -> void:
 	# Add the gravity.
 	if not is_on_floor() and !isGliding and !isDashing:
 		velocity += get_gravity() * delta
+		if velocity.y > 0 && not falling:
+			if bodyAnimation.animation == "double_jump":
+				bodyAnimation.play("bunny_fall")
+				print("BUNNYFALL ANIM")
+				
+			else:
+				bodyAnimation.play("fall")
+				print("FALL ANIM")
+			
+			falling = true
+		
+	if is_on_floor() and falling:
+		falling = false
+		bodyAnimation.play("land")
+		print("LAND ANIM")
+		
+		
 
 	
 	if !isDashing:
@@ -84,23 +108,36 @@ func _movement_update(delta) -> void:
 			if is_on_floor() and !isGliding:
 				doubleJumpUsed = false
 				velocity.y = JUMP_VELOCITY
+				bodyAnimation.play("jump")
+				print("JUMP ANIM")
+				
 				
 			elif hasJump and !doubleJumpUsed:
 				velocity.y = JUMP_VELOCITY
 				doubleJumpUsed = true
+				bodyAnimation.play("double_jump")
+				print("DOUBLEJUMP ANIM")
 				
 		if hasGlide and velocity.y > 0:
 			if Input.is_action_pressed("jump") and !is_on_floor():
 				isGliding = true
+				bodyAnimation.play("glide")
+				print("GLIDE ANIM")
 				velocity.y += 50*delta 
 				
 			else:
 				isGliding = false
-				
+				defaultAnimState()
 
 		# Get the input direction and handle the movement/deceleration.
 		inputVector = Input.get_vector("left","right","down","up")
 		if abs(inputVector.x) >= deadzone:
+			if not running:
+				running = true
+				if is_on_floor():
+					bodyAnimation.play("run")
+					print("RUN ANIM")
+			
 			if inputVector.x < 0:
 				velocity.x = -1 * SPEED
 				direction = -1
@@ -109,6 +146,11 @@ func _movement_update(delta) -> void:
 				direction = 1
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
+			if running:
+				running = false
+				if is_on_floor():
+					defaultAnimState()
+			
 			
 	move_and_slide()
 	if inputVector.x >= deadzone:
@@ -133,8 +175,13 @@ func _on_tentacle_animation_animation_finished() -> void:
 			_on_grab_freeze_timer_timeout()
 	if (tentacleAnim.animation == "tentacle_in"):
 		pulling = false
-		if not grabbedEnemy:
+		if grabbedEnemy:
+			add_ability(grabbedEnemy)
+			grabbedEnemy.queue_free()
+			grabbedEnemy = null
+		else:
 			eating = false
+			
 
 func _on_grab_freeze_timer_timeout() -> void:
 	print("grabfreezetimeout")
@@ -144,16 +191,25 @@ func _on_grab_freeze_timer_timeout() -> void:
 		bodyAnimation.play("eat")
 
 func _on_body_animation_animation_finished() -> void:
-	print("ANY")
 	if (bodyAnimation.animation == "eat"):
-		print("THING")
 		eating = false
-		print(eating)
-		add_ability(grabbedEnemy)
-		grabbedEnemy.queue_free()
-		grabbedEnemy = null
+		
+	defaultAnimState()
+	
+	
 
-
+func defaultAnimState():
+	
+	var anim: String
+	if is_on_floor():
+		if running:
+			anim = "run"
+		else:
+			anim = "idle"
+	else:
+		anim = "fall"
+	bodyAnimation.play(anim)
+	print("DEFAULT ANIM STATE: ",anim)
 
 func add_ability(enemy):
 	if enemy.name.contains("Jumping"):
@@ -178,3 +234,4 @@ func add_ability(enemy):
 
 func _on_dash_timer_timeout() -> void:
 	isDashing = false
+	defaultAnimState()
