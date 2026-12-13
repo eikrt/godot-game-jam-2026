@@ -10,6 +10,8 @@ extends CharacterBody2D
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
 @onready var dash_timer: Timer = $DashTimer
+@onready var smash_box: CollisionShape2D = $SmashAttack/SmashBox
+@onready var smash_timer: Timer = $SmashTimer
 
 const deadzone = 0.2
 
@@ -68,7 +70,8 @@ func attack():
 			print("ANIM DASH")
 			
 		elif hasSmash:
-			pass
+			smash_box.disabled = false
+			smash_timer.start(0.5)
 
 
 func _physics_process(delta: float) -> void:
@@ -235,3 +238,7 @@ func add_ability(enemy):
 func _on_dash_timer_timeout() -> void:
 	isDashing = false
 	defaultAnimState()
+
+
+func _on_smash_timer_timeout() -> void:
+	smash_box.disabled = true

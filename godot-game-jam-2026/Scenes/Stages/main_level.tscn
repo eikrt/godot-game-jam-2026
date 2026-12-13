@@ -205,6 +205,6 @@ position = Vector2(1986.5, -127)
 shape = SubResource("RectangleShape2D_8ki5i")
 
 [node name="Player" parent="." unique_id=1122634186 instance=ExtResource("12_8ki5i")]
-position = Vector2(25537, 1261)
+position = Vector2(569, 1297)
 
 [connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]

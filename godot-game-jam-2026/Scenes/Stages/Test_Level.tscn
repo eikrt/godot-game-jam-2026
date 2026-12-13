@@ -27,7 +27,7 @@ sources/1 = SubResource("TileSetAtlasSource_dewec")
 
 [node name="Player" parent="." unique_id=1122634186 instance=ExtResource("1_k5bd6")]
 z_index = 1
-position = Vector2(183, 421)
+position = Vector2(102, 430.00003)
 
 [node name="Geometry" type="TileMapLayer" parent="." unique_id=1805575226]
 texture_filter = 1
@@ -57,7 +57,10 @@ position = Vector2(-343, 411)
 collision_layer = 4
 
 [node name="Breakable block Geometry" parent="." unique_id=1433012092 instance=ExtResource("8_rlywb")]
-position = Vector2(330, 427)
+position = Vector2(346, 437)
+
+[node name="Breakable block Geometry2" parent="." unique_id=853313768 instance=ExtResource("8_rlywb")]
+position = Vector2(633, 435)
 
 [node name="Killzone" parent="." unique_id=318430720 instance=ExtResource("10_pasex")]
 position = Vector2(28, 970)
