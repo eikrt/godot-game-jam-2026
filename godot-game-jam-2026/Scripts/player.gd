@@ -33,6 +33,19 @@ func eatingUpdate() -> void:
 	if pulling:
 		grabbedEnemy.position = lerp(enemyStartPos,position,tentacleAnim.frame/5.0)
 
+func attack():
+	if Input.is_action_just_pressed("attack"):
+		if hasDash and !isDashing and !hasDashed:
+			isDashing = true
+			velocity.x = dashSpeed * direction
+			velocity.y = 0
+			#dash_timer.start(0.5)
+			hasDashed = true
+			
+		elif hasSmash:
+			pass
+
+
 func _physics_process(delta: float) -> void:
 	if not eating:
 		_movement_update(delta)
@@ -97,4 +110,29 @@ func _on_body_animation_animation_finished() -> void:
 		print(eating)
 		grabbedEnemy.queue_free()
 		grabbedEnemy = null
-	
+
+
+
+func add_ability(enemy):
+	if enemy.name.contains("Jumping"):
+		if hasGlide:
+			hasGlide = false
+		hasJump = true
+		
+	elif grabbedEnemy.name.contains("Gliding"):
+		if hasJump:
+			hasJump = false
+		hasGlide = true
+		
+	elif enemy.name.contains("Dashing"):
+		if hasSmash:
+			hasSmash = false
+		hasDash = true
+		
+	elif grabbedEnemy.name.contains("Smashing"):
+		if hasDash:
+			hasDash = false
+		hasSmash = true
+
+#func _on_dash_timer_timeout() -> void:
+	#isDashing = false
