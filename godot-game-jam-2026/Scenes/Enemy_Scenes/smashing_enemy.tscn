@@ -1,34 +1,47 @@
 [gd_scene format=3 uid="uid://isph3kco4cr8"]
 
 [ext_resource type="Script" uid="uid://6gd3g700hdof" path="res://Scripts/Enemy_Scripts/smashing_enemy.gd" id="1_fv58c"]
-[ext_resource type="Texture2D" uid="uid://ckaroqqc1eo2f" path="res://Images/Sprites/Placeholders/Placeholder_Animations/Placeholder_smashing_walk.png" id="1_sk3bb"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sl73d"]
-atlas = ExtResource("1_sk3bb")
-region = Rect2(0, 0, 39, 35)
+[ext_resource type="Texture2D" uid="uid://btljv5jhwvr5f" path="res://Images/Sprites/Enemies/RedRock.png" id="2_sl73d"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvd7k"]
-atlas = ExtResource("1_sk3bb")
-region = Rect2(39, 0, 39, 35)
+atlas = ExtResource("2_sl73d")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yx7pd"]
-atlas = ExtResource("1_sk3bb")
-region = Rect2(0, 35, 39, 35)
+atlas = ExtResource("2_sl73d")
+region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qcd6q"]
-atlas = ExtResource("1_sk3bb")
-region = Rect2(39, 35, 39, 35)
+atlas = ExtResource("2_sl73d")
+region = Rect2(384, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fv58c"]
-atlas = ExtResource("1_sk3bb")
-region = Rect2(0, 0, 39, 35)
+atlas = ExtResource("2_sl73d")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl73d"]
+atlas = ExtResource("2_sl73d")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eijj1"]
+atlas = ExtResource("2_sl73d")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1op5"]
+atlas = ExtResource("2_sl73d")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vggkr"]
+atlas = ExtResource("2_sl73d")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_521ui"]
+atlas = ExtResource("2_sl73d")
+region = Rect2(640, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_eijj1"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sl73d")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wvd7k")
 }, {
@@ -40,11 +53,29 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 3.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fv58c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl73d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eijj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1op5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl73d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vggkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_521ui")
 }],
 "loop": 2,
 "name": &"jump",
@@ -52,7 +83,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fv58c"]
-size = Vector2(39.333336, 34.333332)
+size = Vector2(41.666668, 51.333336)
 
 [node name="Smashing_enemy" type="Area2D" unique_id=1904619810]
 scale = Vector2(3, 3)
@@ -60,12 +91,14 @@ script = ExtResource("1_fv58c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=595241804]
 texture_filter = 1
+position = Vector2(0, -14.5)
 sprite_frames = SubResource("SpriteFrames_eijj1")
 animation = &"jump"
 autoplay = "default"
+frame_progress = 0.3872595
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644828576]
-position = Vector2(-0.666667, -1.166666)
+position = Vector2(0.49999905, -9.66667)
 shape = SubResource("RectangleShape2D_fv58c")
 
 [node name="Timer" type="Timer" parent="." unique_id=1179493044]

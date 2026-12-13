@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cbe17kxhw52eu"]
+
+[ext_resource type="PackedScene" uid="uid://dumn2ves8v8nt" path="res://Images/Sprites/Tilemaps/morphlevel.tscn" id="1_pw2f7"]
+[ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="2_4vy0i"]
+[ext_resource type="PackedScene" uid="uid://bfktswat4j44u" path="res://Scenes/Enemy_Scenes/jumping_enemy.tscn" id="3_h38c3"]
+
+[node name="Node2D" type="Node2D" unique_id=45624194]
+
+[node name="morphlevel" parent="." unique_id=2070343711 instance=ExtResource("1_pw2f7")]
+position = Vector2(-7630, -745)
+scale = Vector2(3, 3)
+
+[node name="Player" parent="." unique_id=1122634186 instance=ExtResource("2_4vy0i")]
+position = Vector2(-1170, 389)
+
+[node name="Jumping_enemy" parent="." unique_id=1621960970 instance=ExtResource("3_h38c3")]
+position = Vector2(641, 407)
