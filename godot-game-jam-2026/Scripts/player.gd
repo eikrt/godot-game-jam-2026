@@ -9,7 +9,6 @@ extends CharacterBody2D
 @export var tentacleCurve : Curve
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
-@onready var dash_timer: Timer = $DashTimer
 
 const deadzone = 0.2
 
@@ -54,7 +53,7 @@ func attack():
 			isDashing = true
 			velocity.x = dashSpeed * direction
 			velocity.y = 0
-			dash_timer.start(0.5)
+			#dash_timer.start(0.5)
 			hasDashed = true
 			
 		elif hasSmash:
@@ -174,5 +173,5 @@ func add_ability(enemy):
 			hasDash = false
 		hasSmash = true
 
-func _on_dash_timer_timeout() -> void:
-	isDashing = false
+#func _on_dash_timer_timeout() -> void:
+	#isDashing = false
