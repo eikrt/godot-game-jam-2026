@@ -18,6 +18,9 @@ var eating: bool = false
 var pulling: bool = false
 var inputVector: Vector2
 func _process(delta: float) -> void:
+	eatingUpdate()
+
+func eatingUpdate() -> void:
 	if Input.is_action_just_pressed("Eat") and not eating:
 		eating = true
 		velocity = Vector2.ZERO
@@ -33,8 +36,6 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not eating:
 		_movement_update(delta)
-	
-	
 		
 func _movement_update(delta) -> void:
 	# Add the gravity.
@@ -61,16 +62,6 @@ func _movement_update(delta) -> void:
 	elif inputVector.x <= -deadzone:
 		bodyAnimation.flip_h = true 
 
-func _on_eat_anim_trigger_area_entered(area: Area2D) -> void:
-	return
-	var bodies = area.get_overlapping_bodies()
-	for body in bodies:
-		if (body.isGripped):
-			print("")
-		
-	if eating and grabbedEnemy:
-		bodyAnimation.animation = "player_eat"
-
 func _on_tentacle_animation_animation_finished() -> void:
 	print("animfinish")
 	if (tentacleAnim.animation == "tentacle_out"):
@@ -95,16 +86,15 @@ func _on_grab_freeze_timer_timeout() -> void:
 	print("grabfreezetimeout")
 	tentacleAnim.play("tentacle_in")
 	pulling = true
-	bodyAnimation.animation = "eat"
-	
-
+	if (grabbedEnemy):
+		bodyAnimation.play("eat")
 
 func _on_body_animation_animation_finished() -> void:
 	print("ANY")
 	if (bodyAnimation.animation == "eat"):
 		print("THING")
 		eating = false
+		print(eating)
 		grabbedEnemy.queue_free()
-		print("queued ")
-		print(grabbedEnemy.is_queued_for_deletion())
+		grabbedEnemy = null
 	

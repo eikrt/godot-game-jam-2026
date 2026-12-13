@@ -88,9 +88,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_megsn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"eat",
-"speed": 1.0
+"speed": 12.0
 }, {
 "frames": [],
 "loop": 1,
@@ -308,6 +308,8 @@ texture_repeat = 1
 sprite_frames = SubResource("SpriteFrames_42tec")
 animation = &"eat"
 autoplay = "idle"
+frame = 5
+frame_progress = 1.0
 
 [node name="EatTimer" type="Timer" parent="." unique_id=273069137]
 wait_time = 0.7

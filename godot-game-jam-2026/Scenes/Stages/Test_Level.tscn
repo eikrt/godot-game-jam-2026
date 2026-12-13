@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://b6lab6jgbwnps" path="res://Images/Sprites/Placeholders/Placeholder_ground_tiles.png" id="2_wvy27"]
 [ext_resource type="Script" uid="uid://bc7vaa461dqbi" path="res://Scenes/Stages/PlayerCamera.gd" id="3_27jb5"]
 [ext_resource type="PackedScene" uid="uid://chcfnr01s8gqe" path="res://Scenes/Enemy_Scenes/Gliding_enemy.tscn" id="4_cv1dx"]
+[ext_resource type="PackedScene" uid="uid://0oomfxlr5tk4" path="res://Scenes/Enemy_Scenes/dashing_enemy.tscn" id="5_umsxs"]
+[ext_resource type="PackedScene" uid="uid://bfktswat4j44u" path="res://Scenes/Enemy_Scenes/jumping_enemy.tscn" id="6_42tec"]
+[ext_resource type="PackedScene" uid="uid://isph3kco4cr8" path="res://Scenes/Enemy_Scenes/smashing_enemy.tscn" id="7_3wdy7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dewec"]
 texture = ExtResource("2_wvy27")
@@ -21,18 +24,32 @@ sources/1 = SubResource("TileSetAtlasSource_dewec")
 [node name="Node2D" type="Node2D" unique_id=374079191]
 
 [node name="Player" parent="." unique_id=1122634186 instance=ExtResource("1_k5bd6")]
-position = Vector2(237, 405)
+z_index = 1
+position = Vector2(183, 421)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1805575226]
 texture_filter = 1
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAEAAAAGAAYAAQAAAAEAAAAFAAYAAQAAAAEAAAAEAAYAAQAAAAEAAAADAAYAAQAAAAEAAAACAAYAAQAAAAEAAAABAAYAAQAAAAEAAAAAAAYAAQAAAAEAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAEAAAAGAAYAAQAAAAEAAAAFAAYAAQAAAAEAAAAEAAYAAQAAAAEAAAADAAYAAQAAAAEAAAACAAYAAQAAAAEAAAABAAYAAQAAAAEAAAAAAAYAAQAAAAEAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAEAAQAAQAAAAAAAAD//wYAAQAAAAEAAAD+/wYAAQAAAAEAAAD9/wYAAQAAAAEAAAD8/wYAAQAAAAEAAAD7/wYAAQAAAAEAAAD6/wYAAQAAAAEAAAD5/wYAAQAAAAEAAAD4/wYAAQAAAAEAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD4/wQAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_kyqiw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1382514669]
 script = ExtResource("3_27jb5")
 
 [node name="Gliding_enemy" parent="." unique_id=846161090 groups=["Enemies"] instance=ExtResource("4_cv1dx")]
-position = Vector2(66, 199)
+position = Vector2(146, 207)
 scale = Vector2(3, 3)
+collision_layer = 4
+
+[node name="Dashing_enemy" parent="." unique_id=1310911149 instance=ExtResource("5_umsxs")]
+texture_filter = 1
+position = Vector2(58, 416.00003)
+collision_layer = 4
+
+[node name="Jumping_enemy" parent="." unique_id=1621960970 instance=ExtResource("6_42tec")]
+position = Vector2(-574, 354)
+collision_layer = 4
+
+[node name="Smashing_enemy" parent="." unique_id=1904619810 instance=ExtResource("7_3wdy7")]
+position = Vector2(-343, 411)
 collision_layer = 4

@@ -10,15 +10,19 @@ var jump_velocity = -600
 var speed = 150
 var direction = 1
 var jumping = false
+var grabbed = false
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if grabbed:
+		return
 	starting_position = position
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if grabbed:
+		return
 	if !jumping:
 		position.x += direction * speed * delta
 	else:
@@ -26,13 +30,9 @@ func _process(delta: float) -> void:
 		if jump_velocity < MAX_GRAVITY:
 			jump_velocity += 1250 * delta
 
-
-
-
-
-
-
 func _on_body_entered(body: Node2D) -> void:
+	if grabbed:
+		return
 	if body.name == "TileMapLayer":
 		if !jumping:
 			direction *= -1
@@ -48,5 +48,13 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
+	if grabbed:
+		return
 	jumping = true
 	animated_sprite_2d.play("jump")
+	
+func get_grabbed():
+	print("I GOT GRABEDED")
+	grabbed = true
+	monitoring = false
+	animated_sprite_2d.pause()

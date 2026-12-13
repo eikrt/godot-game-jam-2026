@@ -10,6 +10,7 @@ var on_ground = true
 var jumping = false
 var direction = 1.0
 var second_jump = 0
+var grabbed = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -20,10 +21,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if grabbed:
+		return
 	jump(delta)
 
 
 func jump(delta) -> void:
+	if grabbed:
+		return
 	if jumping and !on_ground:
 		position.x += direction * SPEED * delta
 		position.y += jump_velocity * delta
@@ -38,6 +43,8 @@ func jump(delta) -> void:
 				animated_sprite_2d.play("Blue_land")
 
 func _on_body_entered(body: Node2D) -> void:
+	if grabbed:
+		return
 	if body.name == "TileMapLayer":
 		animated_sprite_2d.play("Blue_idle")
 		on_ground = true
@@ -47,6 +54,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
+	if grabbed:
+		return
 	on_ground = false
 	jumping = true
 	animated_sprite_2d.play("Blue_jump")
@@ -58,3 +67,9 @@ func _on_timer_timeout() -> void:
 	elif direction < 0:
 		animated_sprite_2d.flip_h = false
 		direction = 1
+		
+func get_grabbed():
+	print("I GOT GRABEDED")
+	grabbed = true
+	monitoring = false
+	animated_sprite_2d.pause()
