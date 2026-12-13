@@ -9,16 +9,31 @@ extends CharacterBody2D
 @export var tentacleCurve : Curve
 @export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
+@onready var dash_timer: Timer = $DashTimer
 
 const deadzone = 0.2
 
+var direction = 1
 var grabbedEnemy : Area2D
 var enemyStartPos : Vector2
 var eating: bool = false
 var pulling: bool = false
 var inputVector: Vector2
+
+var hasJump = false
+var hasGlide = false
+var hasDash = false
+var hasSmash = false
+
+var doubleJumpUsed = false
+var isGliding = false
+var isDashing = false
+var dashSpeed = 700
+var hasDashed = false
+
 func _process(delta: float) -> void:
 	eatingUpdate()
+	attack()
 
 func eatingUpdate() -> void:
 	if Input.is_action_just_pressed("Eat") and not eating:
@@ -33,29 +48,65 @@ func eatingUpdate() -> void:
 	if pulling:
 		grabbedEnemy.position = lerp(enemyStartPos,position,tentacleAnim.frame/5.0)
 
+func attack():
+	if Input.is_action_just_pressed("attack"):
+		if hasDash and !isDashing and !hasDashed:
+			isDashing = true
+			velocity.x = dashSpeed * direction
+			velocity.y = 0
+			dash_timer.start(0.5)
+			hasDashed = true
+			
+		elif hasSmash:
+			pass
+
+
 func _physics_process(delta: float) -> void:
 	if not eating:
 		_movement_update(delta)
+	if is_on_floor():
+		hasDashed = false
 		
 func _movement_update(delta) -> void:
 	# Add the gravity.
-	if not is_on_floor():
+	if not is_on_floor() and !isGliding and !isDashing:
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	
+	if !isDashing:
+		# Handle jump.
+		if Input.is_action_just_pressed("jump"):
+			if is_on_floor() and !isGliding:
+				doubleJumpUsed = false
+				velocity.y = JUMP_VELOCITY
+				
+			elif hasJump and !doubleJumpUsed:
+				velocity.y = JUMP_VELOCITY
+				doubleJumpUsed = true
+				
+		if hasGlide and velocity.y > 0:
+			if Input.is_action_pressed("jump") and !is_on_floor():
+				isGliding = true
+				velocity.y += 50*delta 
+				
+			else:
+				isGliding = false
+				
 
-	# Get the input direction and handle the movement/deceleration.
-	inputVector = Input.get_vector("left","right","down","up")
-	if abs(inputVector.x) >= deadzone:
-		if inputVector.x < 0:
-			velocity.x = -1 * SPEED
+		# Get the input direction and handle the movement/deceleration.
+		inputVector = Input.get_vector("left","right","down","up")
+		if abs(inputVector.x) >= deadzone:
+			if inputVector.x < 0:
+				velocity.x = -1 * SPEED
+				direction = -1
+				print(direction)
+			else:
+				velocity.x = 1 * SPEED
+				direction = 1
+				print(direction)
 		else:
-			velocity.x = 1 * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+			
 	move_and_slide()
 	if inputVector.x >= deadzone:
 		bodyAnimation.flip_h = false
@@ -94,7 +145,34 @@ func _on_body_animation_animation_finished() -> void:
 	if (bodyAnimation.animation == "eat"):
 		print("THING")
 		eating = false
-		print(eating)
+		
+		add_ability(grabbedEnemy)
+		
 		grabbedEnemy.queue_free()
 		grabbedEnemy = null
-	
+
+
+
+func add_ability(enemy):
+	if enemy.name.contains("Jumping"):
+		if hasGlide:
+			hasGlide = false
+		hasJump = true
+		
+	elif grabbedEnemy.name.contains("Gliding"):
+		if hasJump:
+			hasJump = false
+		hasGlide = true
+		
+	elif enemy.name.contains("Dashing"):
+		if hasSmash:
+			hasSmash = false
+		hasDash = true
+		
+	elif grabbedEnemy.name.contains("Smashing"):
+		if hasDash:
+			hasDash = false
+		hasSmash = true
+
+func _on_dash_timer_timeout() -> void:
+	isDashing = false
