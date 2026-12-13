@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ckm6cascomof6" path="res://Scripts/win_zone.gd" id="11_uptta"]
 [ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="12_8ki5i"]
 [ext_resource type="Script" uid="uid://bc7vaa461dqbi" path="res://Scenes/Stages/PlayerCamera.gd" id="13_eas8i"]
+[ext_resource type="AudioStream" uid="uid://07yie47naewe" path="res://Scenes/Stages/Sneaky Snitch.mp3" id="13_ui0qu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ki5i"]
 size = Vector2(239, 1502)
@@ -215,6 +216,12 @@ shape = SubResource("RectangleShape2D_8ki5i")
 
 [node name="Player" parent="." unique_id=1122634186 instance=ExtResource("12_8ki5i")]
 position = Vector2(569, 1297)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Player" unique_id=1606556905]
+stream = ExtResource("13_ui0qu")
+volume_db = 7.389
+autoplay = true
+parameters/looping = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2145946383]
 script = ExtResource("13_eas8i")
