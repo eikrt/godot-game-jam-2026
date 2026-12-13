@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.play("Dash")
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name == "TileMapLayer":
+	if body.name.contains("Geometry"):
 		direction *= -1
 		speed = BASE_SPEED
 		dashing = false

@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if grabbed:
 		return
-	if body.name == "TileMapLayer":
+	if body.name.contains("Geometry"):
 		if !jumping:
 			direction *= -1
 			if direction == -1:
