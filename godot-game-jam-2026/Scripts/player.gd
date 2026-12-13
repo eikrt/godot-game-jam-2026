@@ -69,6 +69,7 @@ func _physics_process(delta: float) -> void:
 		_movement_update(delta)
 	if is_on_floor():
 		hasDashed = false
+		isGliding = false
 		
 func _movement_update(delta) -> void:
 	# Add the gravity.
