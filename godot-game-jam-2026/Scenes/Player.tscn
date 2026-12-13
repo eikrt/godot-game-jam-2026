@@ -342,6 +342,8 @@ collision_mask = 4
 collide_with_areas = true
 
 [node name="DashTimer" type="Timer" parent="." unique_id=1698250646]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="animation_finished" from="BodyAnimation" to="." method="_on_body_animation_animation_finished"]
 [connection signal="timeout" from="EatTimer" to="." method="_on_eat_timer_timeout"]

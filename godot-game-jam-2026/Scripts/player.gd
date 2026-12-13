@@ -34,6 +34,7 @@ var dashSpeed = 700
 
 func _process(delta: float) -> void:
 	eatingUpdate()
+	attack()
 
 func eatingUpdate() -> void:
 	if Input.is_action_just_pressed("Eat") and not eating:
@@ -51,11 +52,12 @@ func eatingUpdate() -> void:
 
 func attack():
 	if Input.is_action_just_pressed("attack"):
+		print(hasDash)
 		if hasDash and !isDashing and !hasDashed:
 			isDashing = true
 			velocity.x = dashSpeed * direction
 			velocity.y = 0
-			#dash_timer.start(0.5)
+			dash_timer.start(0.5)
 			hasDashed = true
 			
 		elif hasSmash:
