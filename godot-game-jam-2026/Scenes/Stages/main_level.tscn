@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cbial4dlbinln" path="res://Scenes/breakable_block_geometry.tscn" id="10_21wv2"]
 [ext_resource type="Script" uid="uid://ckm6cascomof6" path="res://Scripts/win_zone.gd" id="11_uptta"]
 [ext_resource type="PackedScene" uid="uid://b68dh17lisbfh" path="res://Scenes/Player.tscn" id="12_8ki5i"]
+[ext_resource type="Script" uid="uid://bc7vaa461dqbi" path="res://Scenes/Stages/PlayerCamera.gd" id="13_eas8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ki5i"]
 size = Vector2(239, 1502)
@@ -83,28 +84,36 @@ texture = ExtResource("2_x54ki")
 
 [node name="Jumping_enemy" parent="." unique_id=1621960970 instance=ExtResource("5_amhr1")]
 position = Vector2(1760.0001, 1346)
+collision_layer = 4
 
 [node name="Smashing_enemy" parent="." unique_id=1904619810 instance=ExtResource("7_dyd7f")]
 position = Vector2(6043, 811)
+collision_layer = 4
 
 [node name="Jumping_enemy2" parent="." unique_id=1082642241 instance=ExtResource("5_amhr1")]
 position = Vector2(9642, 1154)
+collision_layer = 4
 
 [node name="Gliding_enemy" parent="." unique_id=947047474 instance=ExtResource("2_amhr1")]
 position = Vector2(10848, 573)
 scale = Vector2(3, 3)
+collision_layer = 4
 
 [node name="Smashing_enemy2" parent="." unique_id=1425130103 instance=ExtResource("7_dyd7f")]
 position = Vector2(18146, 1195)
+collision_layer = 4
 
 [node name="Jumping_enemy3" parent="." unique_id=829069008 instance=ExtResource("5_amhr1")]
 position = Vector2(20630, 1344)
+collision_layer = 4
 
 [node name="Smashing_enemy3" parent="." unique_id=125869718 instance=ExtResource("7_dyd7f")]
 position = Vector2(21886, 715)
+collision_layer = 4
 
 [node name="Dashing_enemy" parent="." unique_id=1310911149 instance=ExtResource("8_21wv2")]
 position = Vector2(11525, 1582.0001)
+collision_layer = 4
 
 [node name="Background10" type="Sprite2D" parent="." unique_id=1445110504]
 z_index = -1
@@ -206,5 +215,8 @@ shape = SubResource("RectangleShape2D_8ki5i")
 
 [node name="Player" parent="." unique_id=1122634186 instance=ExtResource("12_8ki5i")]
 position = Vector2(569, 1297)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2145946383]
+script = ExtResource("13_eas8i")
 
 [connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]

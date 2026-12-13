@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var dash_timer: Timer = $DashTimer
 @onready var smash_box: CollisionShape2D = $SmashAttack/SmashBox
 @onready var smash_timer: Timer = $SmashTimer
+@onready var smash_anim: AnimatedSprite2D = $SmashAttack/SmashAnim
 
 const deadzone = 0.2
 
@@ -36,6 +37,8 @@ var dashSpeed = 700
 
 var falling = false
 var running = false
+
+var isSmashing = false
 
 func _process(delta: float) -> void:
 	eatingUpdate()
@@ -70,6 +73,9 @@ func attack():
 			print("ANIM DASH")
 			
 		elif hasSmash:
+			velocity.x = 0
+			smash_anim.play("smash")
+			isSmashing = true
 			smash_box.disabled = false
 			smash_timer.start(0.5)
 
@@ -104,7 +110,7 @@ func _movement_update(delta) -> void:
 		
 
 	
-	if !isDashing:
+	if !isDashing and !isSmashing:
 		# Handle jump.
 		if Input.is_action_just_pressed("jump"):
 			
@@ -144,9 +150,15 @@ func _movement_update(delta) -> void:
 			if inputVector.x < 0:
 				velocity.x = -1 * SPEED
 				direction = -1
+				smash_box.position.x = -27
+				smash_anim.position.x = -28
+				smash_anim.flip_h = true
 			else:
 				velocity.x = 1 * SPEED
 				direction = 1
+				smash_box.position.x = 27
+				smash_anim.position.x = 28
+				smash_anim.flip_h = false
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			if running:
@@ -241,4 +253,6 @@ func _on_dash_timer_timeout() -> void:
 
 
 func _on_smash_timer_timeout() -> void:
+	smash_anim.play("idle")
+	isSmashing = false
 	smash_box.disabled = true
